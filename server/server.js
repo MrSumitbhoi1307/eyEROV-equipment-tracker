@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const { Server } = require('socket.io');
+const equipmentRoutes = require("./routes/equipmentRoutes");
 
 dotenv.config();
 
@@ -20,6 +21,8 @@ const io = new Server(server,{
         methods: ["GET", "POST", "PUT", "DELETE"]
     }
 });
+app.set("io", io);
+app.use("/api/equipment", equipmentRoutes);
 
 app.get('/', (req, res)=> {
     res.send('Server is running');
@@ -41,7 +44,7 @@ mongoose.connect(process.env.MONGO_URI)
     console.log("MONGODB connected successfully");
 
     server.listen(PORT, () => {
-        console.log(`SErver running on port ${PORT}`);
+        console.log(`Server running on port ${PORT}`);
     });
 })
 .catch((error) =>{
