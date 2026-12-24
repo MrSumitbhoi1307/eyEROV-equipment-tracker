@@ -2,64 +2,96 @@
 
 **A Full-Stack Equipment Management Application**
 
-A web-based application developed to manage equipment records efficiently, with user authentication, database integration, and real-time communication support.
+A full-stack web application developed to simplify equipment tracking and management through a user-friendly interface, secure authentication, database integration, and real-time communication.
 
 ## Project Overview
 
-The EyeROV Equipment Tracker is a full-stack web application built as a practical software development project.
+The EyeROV Equipment Tracker is a full-stack web application developed to manage equipment records efficiently.
 
-The application provides a centralized interface where authenticated users can manage equipment information, including equipment name, type, and availability status.
+The application provides a centralized platform where authenticated users can add, view, update, and delete equipment information, including equipment name, type, and status.
 
-The frontend communicates with a REST API built using Node.js and Express. MongoDB is used to store application data, while JWT authentication protects equipment-related operations.
+The frontend communicates with a REST API built using Node.js and Express.js. MongoDB is used for data storage, JWT provides authentication, and Socket.IO is integrated for real-time communication.
+
+The project also includes Docker configuration to simplify application setup and containerization.
 
 ## Key Features
 
-- **User Registration & Login:** Secure user authentication using JWT.
-- **Password Security:** Password hashing with bcrypt.
+- **User Registration & Login:** User authentication using JWT.
+- **Password Security:** Password hashing using bcrypt.
 - **Equipment Management:** Add, view, update, and delete equipment records.
-- **Equipment Information:** Maintain equipment name, type, and status.
+- **Equipment Information:** Manage equipment name, type, and status.
 - **Protected API Endpoints:** Authentication middleware validates access tokens.
-- **Real-Time Communication:** Socket.IO integration for communication between the frontend and backend.
+- **Real-Time Communication:** Socket.IO integration for real-time communication.
 - **Database Integration:** MongoDB with Mongoose.
-- **Docker Configuration:** Separate Dockerfiles and Docker Compose configuration for the application services.
+- **Docker Support:** Dockerfiles and Docker Compose configuration for application services.
 
 ## Technology Stack
 
-| Category                | Technologies                      |
-| ----------------------- | --------------------------------- |
-| Frontend                | React 19, Vite 8, JavaScript, CSS |
-| Backend                 | Node.js, Express.js               |
-| Database                | MongoDB, Mongoose                 |
-| Authentication          | JWT, bcrypt                       |
-| API Communication       | Axios, REST API                   |
-| Real-Time Communication | Socket.IO                         |
-| Containerization        | Docker, Docker Compose            |
-| Version Control         | Git, GitHub                       |
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, Vite 8 |
+| Programming Language | JavaScript |
+| Styling | CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| API Communication | Axios, REST API |
+| Authentication | JSON Web Token (JWT) |
+| Password Security | bcrypt |
+| Real-Time Communication | Socket.IO, Socket.IO Client |
+| Containerization | Docker, Docker Compose |
+| Version Control | Git, GitHub |
+
+## Technologies Used
+
+### Frontend Technologies
+- **React.js:** Used to build reusable UI components and manage application state.
+- **Vite:** Used as the frontend development and build tool.
+- **JavaScript:** Handles application logic and user interactions.
+- **CSS:** Used for application styling and layout.
+- **Axios:** Handles HTTP requests between the frontend and backend.
+- **Socket.IO Client:** Provides the frontend connection for real-time communication.
+
+### Backend Technologies
+- **Node.js:** JavaScript runtime environment for the backend.
+- **Express.js:** Used to develop RESTful API endpoints.
+- **Mongoose:** Handles MongoDB schemas and database operations.
+- **JWT:** Manages token-based authentication.
+- **bcrypt:** Securely hashes user passwords.
+- **Socket.IO:** Provides server-side real-time communication support.
+
+### Database
+- **MongoDB:** Stores user accounts and equipment records.
+
+### Development & Deployment Tools
+- **Docker:** Containerizes the frontend and backend services.
+- **Docker Compose:** Defines and manages application services.
+- **Git:** Tracks source code changes.
+- **GitHub:** Hosts the project repository.
 
 ## Application Architecture
 
 ```text
-                 USER
-                   |
-                   v
-          React Frontend
-           (Vite - 5173)
-                   |
-          Axios / Socket.IO
-                   |
-                   v
-          Node.js + Express
-              (5000)
-                   |
-          -------------------
-          |        |        |
-          v        v        v
-       Auth    Equipment  Socket.IO
-       Routes    Routes
-          |        |
-          v        v
-       JWT      MongoDB
-       bcrypt   (Mongoose)
+                  USER
+                    |
+                    v
+            React Frontend
+              (Vite)
+                    |
+             Axios / Socket.IO
+                    |
+                    v
+           Node.js + Express
+                    |
+          ---------------------
+          |         |         |
+          v         v         v
+       Auth     Equipment   Socket.IO
+       Routes     Routes     Server
+          |         |
+          v         v
+         JWT     MongoDB
+        bcrypt  (Mongoose)
 ```
 
 ## Project Structure
@@ -108,27 +140,31 @@ equipment-tracker/
 
 ### Prerequisites
 
-Install the following tools:
+Make sure the following tools are installed:
 
 - Node.js and npm
-- MongoDB or MongoDB Compass with a running local MongoDB server
+- MongoDB or MongoDB Compass with a running MongoDB server
 - Git
+- Docker Desktop (for Docker setup)
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd equipment-tracker
+git clone https://github.com/MrSumitbhoi1307/eyEROV-equipment-tracker.git
+
+cd eyEROV-equipment-tracker
 ```
 
 ### 2. Backend Setup
+
+Navigate to the server directory:
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` folder:
+Create a `.env` file inside the `server` directory:
 
 ```env
 PORT=5000
@@ -136,7 +172,7 @@ MONGO_URI=mongodb://127.0.0.1:27017/equipment_tracker
 JWT_SECRET=your_private_jwt_secret
 ```
 
-Use a strong private JWT secret. Never upload the `.env` file to GitHub.
+**Important:** Replace the JWT secret with a strong private value. Never upload your `.env` file or secret credentials to GitHub.
 
 Start the backend:
 
@@ -150,7 +186,7 @@ Backend URL:
 
 ### 3. Frontend Setup
 
-Open a second terminal:
+Open a second terminal and navigate to the client directory:
 
 ```bash
 cd client
@@ -162,22 +198,22 @@ Frontend URL:
 
 `http://localhost:5173`
 
-Make sure MongoDB and the backend are running before using the application.
+Make sure MongoDB and the backend server are running before accessing the application.
 
 ## Demo Login
 
-| Field       | Details                                    |
-| ----------- | ------------------------------------------ |
-| Login Email | admin@gmail.com                            |
-| Password    | Sumit@1307                                |
+| Field | Details |
+|---|---|
+| Login Email | admin@gmail.com |
+| Password | Sumit@1307 |
 
-**Note:** Demo login requires the corresponding user account to exist in the application's MongoDB database. The application does not currently provide a public hosted demo.
+**Note:** The demo login requires the corresponding user account to exist in the application's MongoDB database. No public hosted demo is currently documented.
 
 ## Docker Setup
 
-Docker configuration is included for the frontend, backend, and MongoDB services.
+The project includes Dockerfiles for the frontend and backend, along with a Docker Compose configuration.
 
-From the project root, run:
+From the project root directory, run:
 
 ```bash
 docker compose up --build
@@ -189,15 +225,15 @@ To stop the containers:
 docker compose down
 ```
 
-The configured service ports are:
+Configured service ports:
 
-| Service  |  Port |
-| -------- | ----: |
-| Frontend |  5173 |
-| Backend  |  5000 |
-| MongoDB  | 27017 |
+| Service | Port |
+|---|---:|
+| Frontend | 5173 |
+| Backend | 5000 |
+| MongoDB | 27017 |
 
-Docker must be installed and running before executing these commands.
+**Note:** Docker Desktop must be installed and running before executing Docker commands.
 
 ## Main Application Modules
 
@@ -207,46 +243,51 @@ Docker must be installed and running before executing these commands.
 - User login.
 - Password hashing using bcrypt.
 - JWT token generation and verification.
-- Middleware for protecting API routes.
+- Authentication middleware for protected API routes.
 
 ### 2. Equipment Management Module
 
 - Create new equipment records.
 - Retrieve and display equipment records.
-- Update equipment information.
+- Update existing equipment information.
 - Delete equipment records.
 - Maintain equipment status.
 
 ### 3. Backend API Module
 
-The Express backend handles authentication, equipment operations, database communication, and Socket.IO server configuration.
+The Express.js backend handles authentication, equipment operations, database communication, and Socket.IO server configuration.
 
 ### 4. Database Module
 
 MongoDB stores user and equipment information. Mongoose is used to define schemas and interact with the database.
 
+### 5. Real-Time Communication Module
+
+Socket.IO is integrated into the application to support real-time communication between connected clients.
+
 ## Skills Demonstrated
 
-Through this project, I worked on:
+Through this project, I gained practical experience in:
 
-- Full-stack application development.
+- Full-stack web application development.
 - React component development and state management.
 - REST API development using Express.js.
 - MongoDB database integration.
-- JWT authentication and password hashing.
+- JWT-based authentication.
+- Password hashing and security.
 - Frontend and backend integration.
-- Socket.IO integration.
+- Real-time communication using Socket.IO.
 - Docker and Docker Compose configuration.
 - Git and GitHub version control.
-- Debugging and application setup.
+- Application debugging and problem-solving.
 
 ## Future Enhancements
 
 - Role-based access control for administrators and regular users.
 - Equipment search, filtering, and sorting.
-- Equipment activity logs.
+- Equipment activity history.
 - Dashboard with equipment statistics.
-- Automated testing and validation improvements.
+- Automated testing and improved validation.
 - Cloud deployment.
 
 ## Author
@@ -257,8 +298,10 @@ Computer Engineering
 
 **Project:** EyeROV Equipment Tracker
 
-**GitHub:** (https://github.com/MrSumitbhoi1307/eyEROV-equipment-tracker)
+**GitHub:** [MrSumitbhoi1307](https://github.com/MrSumitbhoi1307)
+
+**Repository:** [EyeROV Equipment Tracker](https://github.com/MrSumitbhoi1307/eyEROV-equipment-tracker)
 
 ---
 
-*Developed as a hands-on full-stack project to apply frontend development, backend engineering, database management, authentication, and application integration concepts.*
+*Developed as a hands-on full-stack project to apply frontend development, backend engineering, database management, authentication, real-time communication, and application integration concepts.*
