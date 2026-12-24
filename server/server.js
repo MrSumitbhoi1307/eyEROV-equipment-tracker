@@ -5,6 +5,8 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const { Server } = require('socket.io');
 const equipmentRoutes = require("./routes/equipmentRoutes");
+const authRoutes = require("./routes/authRoutes");
+const authMiddleware = require("./middleware/authMiddleware");
 
 dotenv.config();
 
@@ -22,7 +24,9 @@ const io = new Server(server,{
     }
 });
 app.set("io", io);
-app.use("/api/equipment", equipmentRoutes);
+app.use("/api/auth", authRoutes);
+
+app.use("/api/equipment", authMiddleware, equipmentRoutes);
 
 app.get('/', (req, res)=> {
     res.send('Server is running');
